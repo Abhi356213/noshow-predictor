@@ -42,7 +42,7 @@ Then open `notebooks/01_explore.ipynb` in VS Code or Jupyter and choose the proj
 ## Roadmap
 
 - [x] Exploratory analysis
-- [x ] Feature engineering with a time-based split
+- [x] Feature engineering with a time-based split
 - [ ] XGBoost model, tracked in MLflow
 - [ ] FastAPI prediction endpoint
 - [ ] Docker
