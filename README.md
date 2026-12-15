@@ -4,7 +4,7 @@ Predicting which medical appointments will be missed, built end to end the way a
 
 About 1 in 5 appointments in this dataset is a no-show. Each one is an empty provider slot that another patient could have used. If a clinic knew which upcoming visits were high-risk, staff could call those patients first or double-book carefully.
 
-> Status: exploration done (Part 3). Features, model, API and Docker are in progress.
+> Status: exploration (Part 3) and features with a time-based split (Part 4) done. Model, API and Docker are in progress.
 
 ## Data
 
@@ -26,6 +26,17 @@ Notebook: [`notebooks/01_explore.ipynb`](notebooks/01_explore.ipynb)
 
 **Data errors to clean.** 5 appointments were booked after they happened (negative lead time) and 1 patient has age -1. These get removed in the feature step.
 
+## Features and time-based split
+
+Code: [`src/noshow_predictor/features.py`](src/noshow_predictor/features.py) · Checks: [`notebooks/02_features.ipynb`](notebooks/02_features.ipynb)
+
+All cleaning and feature steps live in one Python module, so training and the future API prepare data the same way (no training/serving skew).
+
+- **Cleaning.** Removed the 6 impossible rows (5 negative lead times, 1 negative age). 110,521 appointments remain.
+- **13 features:** age, gender, welfare program, 4 health flags, SMS, lead days, appointment weekday, booking hour, past visits and past no-shows.
+- **Past behaviour, without leakage.** `prior_noshows` counts a patient's misses on earlier days only. Patients with no past misses miss 19.2% of appointments; with 3 or more, 39.9%.
+- **Time-based split.** Train on appointments before 2016-05-25 (71,369 rows), test on 2016-05-25 onward (39,152 rows, 35.4%). The model is tested the way it would be used: learn from the past, predict the future. No-show rate: 21.0% train, 18.6% test.
+
 ## Run it yourself
 
 Requires [uv](https://docs.astral.sh/uv/).
@@ -37,7 +48,7 @@ uv sync                      # installs the exact package versions from uv.lock
 # download the CSV from Kaggle into data/
 ```
 
-Then open `notebooks/01_explore.ipynb` in VS Code or Jupyter and choose the project's `.venv` kernel.
+Then open `notebooks/01_explore.ipynb` (exploration) or `notebooks/02_features.ipynb` (features and split) in VS Code or Jupyter and choose the project's `.venv` kernel.
 
 ## Roadmap
 
