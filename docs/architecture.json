@@ -1,0 +1,245 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "No-Show Predictor: built and planned",
+    "output": "architecture.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/Abhi356213/noshow-predictor.git",
+      "revision": "094c6a4c97707fb33b5a115d8bdb5fa5799cf8db"
+    },
+    "legend": {
+      "mode": "hidden"
+    }
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "csv",
+      "type": "database",
+      "label": "Kaggle CSV",
+      "sublabel": "data/, not in git",
+      "tag": "built",
+      "sources": [
+        {
+          "path": "README.md",
+          "line": 11,
+          "end_line": 15
+        }
+      ]
+    },
+    {
+      "id": "eda",
+      "type": "frontend",
+      "label": "EDA notebook",
+      "sublabel": "01_explore.ipynb",
+      "tag": "built",
+      "sources": [
+        {
+          "path": "notebooks/01_explore.ipynb",
+          "line": 30,
+          "end_line": 30
+        }
+      ]
+    },
+    {
+      "id": "features",
+      "type": "backend",
+      "label": "features.py",
+      "sublabel": "clean + 13 features",
+      "tag": "built",
+      "emphasis": true,
+      "sources": [
+        {
+          "path": "src/noshow_predictor/features.py",
+          "line": 26,
+          "end_line": 40
+        },
+        {
+          "path": "src/noshow_predictor/features.py",
+          "line": 46,
+          "end_line": 67
+        },
+        {
+          "path": "src/noshow_predictor/features.py",
+          "line": 87,
+          "end_line": 101
+        }
+      ]
+    },
+    {
+      "id": "checks",
+      "type": "frontend",
+      "label": "Feature checks",
+      "sublabel": "02_features.ipynb",
+      "tag": "built",
+      "sources": [
+        {
+          "path": "notebooks/02_features.ipynb",
+          "line": 867,
+          "end_line": 867
+        }
+      ]
+    },
+    {
+      "id": "train",
+      "type": "backend",
+      "label": "Training",
+      "sublabel": "XGBoost",
+      "tag": "planned",
+      "sources": [
+        {
+          "path": "README.md",
+          "line": 57,
+          "end_line": 57
+        }
+      ]
+    },
+    {
+      "id": "mlflow",
+      "type": "database",
+      "label": "MLflow",
+      "sublabel": "experiment tracking",
+      "tag": "planned",
+      "sources": [
+        {
+          "path": "README.md",
+          "line": 57,
+          "end_line": 57
+        }
+      ]
+    },
+    {
+      "id": "api",
+      "type": "backend",
+      "label": "Prediction API",
+      "sublabel": "FastAPI in Docker",
+      "tag": "planned",
+      "sources": [
+        {
+          "path": "README.md",
+          "line": 58,
+          "end_line": 59
+        },
+        {
+          "path": "src/noshow_predictor/features.py",
+          "line": 1,
+          "end_line": 2
+        }
+      ]
+    },
+    {
+      "id": "history",
+      "type": "database",
+      "label": "Patient history",
+      "sublabel": "source undecided",
+      "tag": "planned",
+      "sources": [
+        {
+          "path": "src/noshow_predictor/features.py",
+          "line": 70,
+          "end_line": 85
+        }
+      ]
+    },
+    {
+      "id": "client",
+      "type": "external",
+      "label": "Client",
+      "sublabel": "asks for a risk",
+      "tag": "planned",
+      "sources": [
+        {
+          "path": "README.md",
+          "line": 58,
+          "end_line": 58
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "c1",
+      "from": "csv",
+      "to": "eda",
+      "label": "read"
+    },
+    {
+      "id": "c2",
+      "from": "csv",
+      "to": "features",
+      "label": "load_raw",
+      "variant": "emphasis"
+    },
+    {
+      "id": "c3",
+      "from": "features",
+      "to": "checks",
+      "label": "features"
+    },
+    {
+      "id": "c4",
+      "from": "features",
+      "to": "train",
+      "label": "train split",
+      "variant": "dashed"
+    },
+    {
+      "id": "c5",
+      "from": "train",
+      "to": "mlflow",
+      "label": "log runs",
+      "variant": "dashed"
+    },
+    {
+      "id": "c6",
+      "from": "train",
+      "to": "api",
+      "label": "model",
+      "variant": "dashed"
+    },
+    {
+      "id": "c7",
+      "from": "features",
+      "to": "api",
+      "label": "same prep code",
+      "variant": "dashed"
+    },
+    {
+      "id": "c9",
+      "from": "history",
+      "to": "api",
+      "label": "past visits",
+      "variant": "dashed"
+    },
+    {
+      "id": "c8",
+      "from": "client",
+      "to": "api",
+      "label": "request",
+      "variant": "dashed"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "Built",
+      "items": [
+        "Solid arrows: code that exists at the pinned commit"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Planned",
+      "items": [
+        "Dashed arrows: README roadmap, no code yet",
+        "How the API loads the model is undecided",
+        "Where the API gets past visits and no-shows is undecided",
+        "Tests and GitHub Actions CI are also planned"
+      ]
+    }
+  ]
+}
