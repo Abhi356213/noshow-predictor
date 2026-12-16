@@ -37,6 +37,20 @@ All cleaning and feature steps live in one Python module, so training and the fu
 - **Past behaviour, without leakage.** `prior_noshows` counts a patient's misses on earlier days only. Patients with no past misses miss 19.2% of appointments; with 3 or more, 39.9%.
 - **Time-based split.** Train on appointments before 2016-05-25 (71,369 rows), test on 2016-05-25 onward (39,152 rows, 35.4%). The model is tested the way it would be used: learn from the past, predict the future. No-show rate: 21.0% train, 18.6% test.
 
+## Architecture
+
+Solid arrows are code that exists today. Dashed arrows are planned (see the [roadmap](#roadmap)).
+
+![Architecture: the Kaggle CSV feeds the EDA notebook and features.py, which are built. Training with XGBoost, MLflow tracking and a FastAPI prediction API in Docker are planned, along with a patient history source that is still undecided.](docs/architecture.svg)
+
+Two parts of the API design are still open: how it loads the trained model, and where it gets a patient's past visits and no-shows. A single request doesn't contain that history, and 2 of the 13 features depend on it.
+
+### When the API gets a bad request (planned)
+
+The API isn't built yet; this is the intended behaviour. A request with an impossible value, such as age -1, is rejected with a 422 that names the field and the reason. The prediction code never runs.
+
+![Sequence: the client sends age -1, FastAPI validates the body with Pydantic, validation fails, and the client gets a 422 with the error detail. The predict handler is never called.](docs/bad-request.svg)
+
 ## Run it yourself
 
 Requires [uv](https://docs.astral.sh/uv/).

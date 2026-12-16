@@ -1,0 +1,155 @@
+{
+  "schema_version": 1,
+  "diagram_type": "sequence",
+  "meta": {
+    "title": "Planned API: a bad request",
+    "output": "bad-request.html",
+    "legend": {
+      "entries": {
+        "security": {
+          "label": "validation"
+        }
+      }
+    },
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/Abhi356213/noshow-predictor.git",
+      "revision": "094c6a4c97707fb33b5a115d8bdb5fa5799cf8db"
+    }
+  },
+  "participants": [
+    {
+      "id": "client",
+      "type": "external",
+      "label": "Client",
+      "sublabel": "sends age: -1",
+      "sources": [
+        {
+          "path": "README.md",
+          "line": 58,
+          "end_line": 58
+        }
+      ]
+    },
+    {
+      "id": "api",
+      "type": "backend",
+      "label": "FastAPI app",
+      "sublabel": "planned",
+      "sources": [
+        {
+          "path": "README.md",
+          "line": 58,
+          "end_line": 58
+        }
+      ]
+    },
+    {
+      "id": "schema",
+      "type": "security",
+      "label": "Pydantic",
+      "sublabel": "planned request model",
+      "sources": [
+        {
+          "path": "README.md",
+          "line": 58,
+          "end_line": 58
+        },
+        {
+          "path": "src/noshow_predictor/features.py",
+          "line": 64,
+          "end_line": 67
+        }
+      ]
+    },
+    {
+      "id": "handler",
+      "type": "backend",
+      "label": "Predict handler",
+      "sublabel": "planned; never called",
+      "sources": [
+        {
+          "path": "README.md",
+          "line": 58,
+          "end_line": 58
+        },
+        {
+          "path": "src/noshow_predictor/features.py",
+          "line": 1,
+          "end_line": 2
+        }
+      ]
+    }
+  ],
+  "segments": [
+    {
+      "from": 150,
+      "to": 285,
+      "label": "Check the input"
+    },
+    {
+      "from": 300,
+      "to": 400,
+      "label": "Reject it"
+    }
+  ],
+  "messages": [
+    {
+      "id": "m1",
+      "from": "client",
+      "to": "api",
+      "y": 180,
+      "label": "POST JSON, age: -1",
+      "variant": "emphasis"
+    },
+    {
+      "id": "m2",
+      "from": "api",
+      "to": "schema",
+      "y": 215,
+      "label": "validate body",
+      "variant": "security"
+    },
+    {
+      "id": "m3",
+      "from": "schema",
+      "to": "api",
+      "y": 255,
+      "label": "error: age must be >= 0",
+      "variant": "return"
+    },
+    {
+      "id": "m4",
+      "from": "api",
+      "to": "client",
+      "y": 335,
+      "label": "422 + error detail",
+      "variant": "return",
+      "note": "names the field and the reason; no prediction is made"
+    }
+  ],
+  "activations": [
+    {
+      "participant": "api",
+      "from": 180,
+      "to": 342,
+      "type": "backend"
+    },
+    {
+      "participant": "schema",
+      "from": 210,
+      "to": 262,
+      "type": "security"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "amber",
+      "title": "Planned",
+      "items": [
+        "No API code exists yet",
+        "422 is FastAPI's default for failed validation"
+      ]
+    }
+  ]
+}
